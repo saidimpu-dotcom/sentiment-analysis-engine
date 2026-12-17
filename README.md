@@ -24,3 +24,4 @@ A full-stack NLP web application that classifies movie and product reviews in re
    ```bash
    streamlit run app.py
    ```
+##live demo: https://saidimpu-dotcom-sentiment-analysis-engine-app-ett8t5.streamlit.app/
