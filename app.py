@@ -39,12 +39,16 @@ def clean_text_for_tfidf(text: str) -> str:
 
 # 3. Load Models Once and Cache in Memory
 @st.cache_resource
+@st.cache_resource
 def load_models():
+    tfidf = joblib.load("tfidf_vectorizer.pkl")
+    lr_model = joblib.load("baseline_model.pkl")
     transformer = pipeline(
         "sentiment-analysis",
         model="distilbert-base-uncased-finetuned-sst-2-english"
     )
     return tfidf, lr_model, transformer
+
 
 with st.spinner("Loading ML and Transformer models..."):
     tfidf, lr_model, transformer = load_models()
